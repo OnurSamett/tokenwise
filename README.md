@@ -15,6 +15,32 @@ tokenwise is a skill for Claude Code, Codex CLI and Gemini CLI that helps choose
 
 ---
 
+## Try it in 60 seconds
+
+[Watch the 60-second walkthrough](assets/tokenwise-60s-demo.mp4) · [Read the text walkthrough](docs/quickstart.md)
+
+After [installing Tokenwise](#install), open your coding agent from the bundled fixture in this repository:
+
+```bash
+cd tokenwise/bench/fixture    # from the directory where you cloned tokenwise
+```
+
+Paste this into the agent (not the shell):
+
+```text
+Use the tokenwise skill on this fixture. Give me a routing plan only;
+do not edit files, launch workers, or call other providers.
+
+1. Inventory the functions in shop/ that read or change money amounts.
+2. Plan a CSV order export and the unit tests it needs.
+3. Run python3 -m unittest and investigate the failing checkout test.
+
+For each piece, report the suggested model tier, reasoning effort, and
+why. Say which pieces you would keep in the main session.
+```
+
+The fixture deliberately starts with one failed test. Expect a plan, not a model switch or code changes. Your host and the evidence it finds can change the suggested route.
+
 ## Why
 
 If you're on a Claude plan, you've probably hit the usage limit in the middle of something important. A big part of that usage goes to work that never needed the most expensive model: searching files, reading logs, writing boilerplate, running tests.
@@ -207,7 +233,7 @@ Claude Code, Codex CLI ve Gemini CLI'ın üçünde de çalışır: tek komutla h
 
 Küçük işler için alt ajan açmaz, çünkü alt ajan sıfırdan başlar ve o da token harcar. Ana oturumun modelini ya da eforunu kendi başına değiştirmez, yalnızca önerir.
 
-**Kurulum:** yukarıdaki iki yoldan biriyle kur, sonra yeni bir oturum aç.
+**Kurulum:** yukarıdaki iki yoldan biriyle kur, sonra yeni bir oturum aç. Ardından [60 saniyelik demo ve kopyala-yapıştır örneğiyle](#try-it-in-60-seconds) ilk yönlendirme planını al.
 
 ## Status and trademarks
 
