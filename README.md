@@ -33,6 +33,24 @@ tokenwise splits the work:
 
 And it **doesn't over-delegate**: subagents start cold and re-read context, so small tasks stay in the main session.
 
+## Preview
+
+**One typo, one suggestion.** If you're using Sol to fix a heading, a short note can suggest Luna at low effort. You can keep typing. The skill won't interrupt the task to ask you to choose.
+
+| Request | Suggested approach |
+| --- | --- |
+| Fix punctuation in a heading | Luna or Haiku at low effort |
+| Implement a feature from a clear spec | Sol or Sonnet at medium effort |
+| Investigate a persistent failure across services | Try Sol at high effort. Consider Astra for a second opinion if the issue persists and your plan allows it. |
+
+The skill can route delegated work to permitted workers. It cannot switch its own session model. An Astra suggestion doesn't authorize extra usage.
+
+[![Studio suggesting Luna for a typo in the Orbit example project](assets/studio-advice.png)](assets/studio-advice.png)
+
+*Development preview of the [Studio companion app](https://github.com/OnurSamett/tokenwise-studio#preview) with sample data. The skill updates described here are also in development.*
+
+[Örnekleri Türkçe incele](https://tokenwise.site/skill/#studio-preview)
+
 ## Measuring usage and cost
 
 The same task can use different amounts of tokens and cost depending on routing, model and effort. Compare against a baseline and check output quality; delegation can add overhead. API-equivalent costs are estimates, not subscription charges. See [the benchmark method](bench/README.md).
@@ -192,6 +210,8 @@ Better examples for the effort guide, new agent roles, real-world numbers on sav
 ---
 
 ## 🇹🇷 Türkçe
+
+**Önizleme** · Geliştirme sürümü basit düzeltmelerde daha hafif bir model, karmaşık sorunlarda gerektiğinde Astra ile ikinci bir görüş önerebilir. Ana sohbet modeli kendiliğinden değişmez. [Örnek ekranı gör](#preview).
 
 **tokenwise, Claude ve ChatGPT limitlerini daha uzun süre idare etmeni sağlar, hem de işin kalitesini düşürmeden.**
 
