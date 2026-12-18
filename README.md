@@ -1,37 +1,22 @@
-# 🪙 tokenwise
+[![tokenwise skill — Choose a model and reasoning effort for each part of a coding task](assets/cover.png)](https://tokenwise.site/skill/)
 
-![tokenwise: Right model, right effort for Claude Code, Codex CLI, Gemini CLI and Cursor](assets/tokenwise-cover-v3.png)
+**An open-source skill for Claude Code, Codex CLI and Gemini CLI.** Use it inside your existing coding agent. It helps decide when to stay in the current conversation, when to delegate and how much reasoning a worker needs.
 
-**An open-source model routing skill for Claude Code, Codex CLI and Gemini CLI.**
+[Install](#install) · [Worked example](#one-bug-three-decisions) · [Preview](#preview) · [Türkçe](#türkçe) · [Studio desktop app](https://github.com/OnurSamett/tokenwise-studio) · [MIT license](LICENSE)
 
-tokenwise is a skill for Claude Code, Codex CLI and Gemini CLI that helps choose a suitable **model** and **reasoning effort** for each part of a task. Optional provider CLIs can handle delegated work; an image-capable Codex setup can generate images. Availability depends on the host and your accounts. Simple tasks stay in the main session when delegation would add unnecessary overhead.
+## One bug, three decisions
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![Claude Code](https://img.shields.io/badge/Claude%20Code-skill%20%2B%20plugin-orange)
+> In Orbit, a shared trail link loses the difficulty filter on refresh. Find the cause, add a regression test and fix it without changing the layout.
 
-**Works in:** Claude Code · OpenAI Codex CLI · Google Gemini CLI. Use the skill inside your existing agent in the terminal or a supported IDE integration; IDE support depends on the host. Optional provider CLIs let supported agents hand suitable work to another provider. Want a separate desktop and local web UI with worktrees and per-file review? See [tokenwise studio](https://github.com/OnurSamett/tokenwise-studio). Use either independently or both together. Website: [tokenwise.site/skill](https://tokenwise.site/skill/).
+![Example Claude Code routing — Haiku at low effort for search, Sonnet at medium effort for a test, Opus at high effort for a race condition](assets/routing.png)
 
-[Türkçe açıklama](#-türkçe)
+1. **Locate the parser.** A focused search for `difficulty` and the router entry point only needs to return paths and a few relevant lines. If you already know the file, skip delegation.
+2. **Make the bug repeatable.** Open `/trails?difficulty=easy`, reload and assert that the filter stays selected. A worker with the test setup and a clear expected result can write the test and try a small fix.
+3. **Escalate only if the evidence calls for it.** If a missing query parameter explains the failure, stop once the fix passes. If two updates sometimes overwrite each other, pass the event order and failing test to a stronger model for diagnosis.
 
----
+These are example choices for a host with those models available. A worker starts with fresh context, so splitting a two-line fix three ways could cost more than doing it in one session. The skill can recommend a different main model. You control that switch.
 
-## Why
-
-If you're on a Claude plan, you've probably hit the usage limit in the middle of something important. A big part of that usage goes to work that never needed the most expensive model: searching files, reading logs, writing boilerplate, running tests.
-
-The numbers behind it (Terminal-Bench 4.0, a snapshot; see the [official board](https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/4?tab=leaderboard&leaderboard=4-0-0) for current scores):
-
-- A free model can tie a paid one: DeepSeek V4.1 Flash (free on NVIDIA) scores 40.0, the same as Claude Haiku 5.5.
-- GPT-6.1 Sol and GPT-6 Astra both score 58.2, and Sol costs about one fifth as much.
-- Claude Opus 5.5 scores 64.8, so keep it for design and unknown bugs.
-
-tokenwise splits the work:
-
-- 🔍 **Mechanical work** (search, logs, boilerplate) → **Haiku**, low effort
-- 🛠️ **Routine coding** (features from a plan, tests, refactors) → **Sonnet**, effort by size
-- 🧠 **Hard thinking** (architecture, unknown bugs, security) → **Opus**, effort by risk
-
-And it **doesn't over-delegate**: subagents start cold and re-read context, so small tasks stay in the main session.
+**Want to review the same fix visually?** [See the Orbit walkthrough in Studio](https://github.com/OnurSamett/tokenwise-studio#from-a-bug-report-to-a-reviewed-fix). The desktop app is optional.
 
 ## Preview
 
@@ -57,9 +42,11 @@ The same task can use different amounts of tokens and cost depending on routing,
 
 ## How it decides
 
-![Conceptual workflow: task, model and effort selection, collaborating coding agents, and review](assets/tokenwise-workflow.png)
-
-*Illustrative workflow. Available agents and integrations depend on your host, installed tools and accounts. The main session’s model and effort are not changed silently.*
+| If you already know… | Give the worker… | Ask it to return… |
+| --- | --- | --- |
+| The exact failure | The failing command and expected output | A minimal patch and the result of rerunning the command |
+| The symptom only | Reproduction steps and the last known good behavior | A short list of likely causes with file references |
+| The change is risky | Compatibility constraints and rollback requirements | A plan to review before editing files |
 
 Two independent questions for every piece of work:
 
@@ -189,7 +176,9 @@ So when one plan's limit is getting tight, Light/Standard work can move to anoth
 
 ## Use
 
-Nothing to do: it triggers on multi-step tasks and whenever you mention limits, usage or cost. To call it explicitly: `/tokenwise`.
+Open a new session after installation. The skill can activate on multi-step work or questions about usage and cost. You can also invoke it explicitly with `/tokenwise`. Try this prompt.
+
+> Use tokenwise to investigate why a shared trail link loses its filter. Start with a read-only search. If you can reproduce the bug, add a failing test and make the smallest fix. Report the models used, test results and any uncertainty. Stay with the current provider.
 
 ## FAQ
 
@@ -209,11 +198,13 @@ Better examples for the effort guide, new agent roles, real-world numbers on sav
 
 ---
 
-## 🇹🇷 Türkçe
+## Türkçe
 
 **Önizleme** · Geliştirme sürümü basit düzeltmelerde daha hafif bir model, karmaşık sorunlarda gerektiğinde Astra ile ikinci bir görüş önerebilir. Ana sohbet modeli kendiliğinden değişmez. [Örnek ekranı gör](#preview).
 
-**tokenwise, Claude ve ChatGPT limitlerini daha uzun süre idare etmeni sağlar, hem de işin kalitesini düşürmeden.**
+**Tokenwise, Claude Code, Codex CLI ve Gemini CLI içinde her görev için model ve düşünme eforu seçmene yardımcı olur.**
+
+Örneğin paylaşılan parkur bağlantısında filtre kayboluyorsa önce URL’yi okuyan dosyayı bul. Sonra sayfayı yenileyince filtrenin korunduğunu doğrulayan bir test yaz. Eksik bir parametreyi düzeltmek yetiyorsa burada dur. Hata yalnızca iki güncelleme aynı anda çalışınca ortaya çıkıyorsa daha güçlü bir modele başarısız testi ve olay sırasını ver.
 
 Her iş parçası için iki karar verir:
 - **Hangi model?** Arama ve log okuma Haiku'ya, normal kodlama Sonnet'e, mimari ve zor hatalar Opus'a gider.
@@ -221,9 +212,7 @@ Her iş parçası için iki karar verir:
 
 Örneğin Opus/low da mümkündür: kısa bir tasarım sorusu akıl ister ama uzun düşünme gerektirmez. Sonnet/high da mümkündür: sıradan ama çok dosyalı bir refactor.
 
-Codex ya da Gemini CLI kuruluysa görsel üretimini (Claude görsel üretemez), ikinci görüş almayı ve bağımsız metin işlerini onlara devreder. Bunlar Claude limitinden hiç harcamaz.
-
-Claude Code, Codex CLI ve Gemini CLI'ın üçünde de çalışır: tek komutla hepsine kurulur ve her ajan diğerlerine iş devredebilir. Bir planın limiti daralınca işler zaten ödediğin diğer plana kayar.
+Başka bir sağlayıcıya iş devretmek için ilgili aracın kurulu, hesabın bağlı ve kullanımın izinli olması gerekir. Her sağlayıcının kendi kotası geçerlidir. Ana oturum da yönlendirme ve sonuçları değerlendirme sırasında token tüketebilir.
 
 Küçük işler için alt ajan açmaz, çünkü alt ajan sıfırdan başlar ve o da token harcar. Ana oturumun modelini ya da eforunu kendi başına değiştirmez, yalnızca önerir.
 
@@ -232,6 +221,8 @@ Küçük işler için alt ajan açmaz, çünkü alt ajan sıfırdan başlar ve o
 ## Status and trademarks
 
 Version 0.9, the same release as tokenwise studio. Tested with Claude Code and Codex CLI; Gemini CLI is wired up but less tested. The skill is Markdown plus a shell script (`external.sh` needs bash), so Linux should work; only macOS is tested. Provider and model names are used only to identify the tools. This project is not affiliated with, endorsed by, or sponsored by OpenAI, Anthropic, Google, NVIDIA or any other provider named.
+
+[Tokenwise logo (SVG)](assets/brand/tokenwise.svg) · [Tokenwise logo (PNG)](assets/brand/tokenwise.png)
 
 ## License
 
